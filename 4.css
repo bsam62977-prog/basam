@@ -1,0 +1,825 @@
+/* كود الالوان الاساسيه للموقع */
+:root {
+  --black: #0e0e0e;
+  --gold: #d4af37;
+  --white: #ffffff;
+  --grey: #1e1e1e;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--white);
+  /* font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; */
+}
+
+.navbar {
+  background: rgba(0, 0, 0, 0.9) !important;
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+}
+
+/* كود البوتون عند مرور المؤشر(اكتشف مجموعتنا) */
+.btn-gold:hover {
+  background-color: white;
+  color: var(--gold);
+  border-radius: 20px;
+  /* يتحول لشكل بيضاوي بسلاسة */
+  transform: translateY(-3px);
+  /* رفعة خفيفة للأعلى تعطي شعوراً بالتفاعل */
+  box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+  /* ظل خفيف */
+}
+
+/* كود البوتون عند النقر(اكتشف مجموعتنا) */
+.btn-gold {
+  background-color: var(--gold);
+  color: black;
+  border: none;
+  font-weight: bold;
+  padding: 10px 25px;
+  border-radius: 5px;
+  /* شكل الحواف في الحالة العادية */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  /* سرعة ونوع الحركة */
+  display: inline-block;
+  text-decoration: none;
+}
+
+/* كود البوتون عند مرور المؤشر(البحث و الارسال) */
+.btn-goldHBO:hover {
+  background-color: white;
+  color: var(--gold);
+  transform: scale(1.05);
+  /* تكبير بسيط جداً */
+}
+
+/* كود البوتون عند النقر(البحث و الارسال) */
+.btn-goldHBO {
+  background-color: var(--gold);
+  color: black;
+  border: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.gold-text {
+  color: var(--gold);
+}
+
+.bg-grey {
+  background-color: var(--grey);
+}
+
+/* الـ Navbar */
+.custom-nav {
+  background-color: var(--black);
+  border-bottom: 1px solid var(--gold);
+}
+
+.nav-link {
+  color: var(--white) !important;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--gold) !important;
+}
+
+/*الكود الخاص بلون و اطار ومكان النص في القائمه المنسدله*/
+.dropdown-menu {
+  background-color: var(--black);
+  border: 1px solid var(--gold);
+  text-align: right;
+}
+
+.dropdown-item {
+  color: var(--white);
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+.dropdown-item:hover {
+  background-color: var(--gold) !important;
+  color: var(--black) !important;
+}
+
+.dropdown-submenu {
+  position: relative;
+}
+
+.dropdown-submenu .dropdown-menu {
+  top: 0;
+  right: 100%;
+  margin-top: -1px;
+}
+
+/* الهيرو والإضاءة */
+.glow-effect {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.3) 0%,
+    transparent 70%
+  );
+  z-index: -1;
+}
+
+.card-img-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-img {
+  transition: 0.5s;
+}
+
+.product-card:hover .card-img {
+  opacity: 0.2;
+  filter: blur(2px);
+}
+
+/* البطاقات والأنيميشن */
+.product-card {
+  transition: all 0.4s ease;
+  border-radius: 15px;
+  position: relative;
+  overflow: hidden;
+  background: var(--grey);
+  cursor: pointer;
+  margin: 10px;
+  height: calc(100% - 20px);
+  /* لضمان تساوي الارتفاع مع وجود المسافة */
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #333;
+  text-align: center;
+}
+
+.product-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  animation: pulse 1.5s infinite;
+
+  border-color: var(--gold); /* اللون الذهبي عند التمرير */
+}
+
+@keyframes pulse {
+  0% {
+    transform: translateY(-10px) scale(1);
+  }
+
+  50% {
+    transform: translateY(-10px) scale(1.02);
+  }
+
+  100% {
+    transform: translateY(-10px) scale(1);
+  }
+}
+
+overlay-icons .img-container {
+  position: relative;
+}
+
+.product-card:hover img {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
+
+.overlay-icons {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 15px;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.product-card:hover .overlay-icons {
+  opacity: 1;
+}
+
+.overlay-icons i {
+  font-size: 1.5rem;
+  margin: 0 10px;
+  padding: 10px;
+  background: white;
+  color: var(--black);
+  border-radius: 50%;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* تأثيرات الأيقونات المطلوبة */
+.heart-btn:hover {
+  color: red !important;
+  transform: rotate(20deg);
+  box-shadow: 0 0 15px red;
+}
+
+.cart-btn:hover {
+  color: blue !important;
+  transform: rotate(20deg);
+  box-shadow: 0 0 15px blue;
+}
+
+.comment-btn:hover {
+  color: #00fbff !important;
+  transform: rotate(30deg);
+  box-shadow: 0 0 15px #00fbff;
+}
+
+/* الفورم */
+.contact-form {
+  background-color: var(--grey);
+}
+
+.form-control {
+  background: #444;
+  border: none;
+  color: white;
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.product-card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* تحسينات القائمة للموبايل والشاشات المتوسطة */
+@media (max-width: 991.98px) {
+  /* تجعل القائمة الفرعية تفتح للأسفل بدلاً من الجانب */
+  .dropdown-submenu .dropdown-menu {
+    position: static !important;
+    margin-right: 1rem;
+    /* إزاحة العناصر لإظهار التبعية */
+    border: none;
+    background-color: rgba(255, 255, 255, 0.05) !important;
+  }
+
+  /* إخفاء السهم الجانبي الافتراضي وتغييره لسهم سفلي في الموبايل */
+  .dropdown-submenu > .dropdown-toggle::after {
+    transform: rotate(0deg);
+    transition: 0.3s;
+  }
+
+  .dropdown-submenu > .dropdown-toggle.show::after {
+    transform: rotate(90deg);
+    /* تدوير السهم عند الفتح */
+  }
+}
+
+/* في الشاشات الكبيرة تبقى القائمة بجانب بعضها */
+@media (min-width: 992px) {
+  .dropdown-submenu {
+    position: relative;
+  }
+
+  .dropdown-submenu .dropdown-menu {
+    top: 0;
+    right: 100%;
+    /* تفتح لليسار لأن الموقع عربي */
+    margin-top: -1px;
+  }
+}
+
+/* الزر الذهبي المطور */
+.shiny-btn {
+  position: relative;
+  overflow: hidden;
+  /* ضروري لقص اللمعة خارج حدود الزر */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+/* طبقة اللمعان البيضاء */
+.shiny-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  /* تبدأ من خارج الزر على اليسار */
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 238, 0, 0.4),
+    transparent
+  );
+  transform: skewX(-25deg);
+  /* ميلان اللمعة */
+  transition: none;
+  z-index: -1;
+}
+
+/* حركة اللمعة عند مرور الماوس */
+.shiny-btn:hover::before {
+  left: 150%;
+  /* تتحرك لليمين لتخرج من الجهة الأخرى */
+  transition: all 0.6s ease-in-out;
+}
+
+/* تحسين شكل الزر عند التحليق */
+.shiny-btn:hover {
+  background-color: var(--white);
+  color: var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+/* الزر الذهبي المطور */
+.shinyHBO-btn {
+  position: relative;
+  overflow: hidden;
+  /* ضروري لقص اللمعة خارج حدود الزر */
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1;
+}
+
+/* طبقة اللمعان البيضاء */
+.shinyHBO-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  /* تبدأ من خارج الزر على اليسار */
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgb(234, 255, 0),
+    transparent
+  );
+  transform: skewX(-25deg);
+  /* ميلان اللمعة */
+  transition: none;
+  z-index: -1;
+}
+
+/* حركة اللمعة عند مرور الماوس */
+.shinyHBO-btn:hover::before {
+  left: 150%;
+  /* تتحرك لليمين لتخرج من الجهة الأخرى */
+  transition: all 0.6s ease-in-out;
+}
+
+/* تحسين شكل الزر عند التحليق */
+.shinyHBO-btn:hover {
+  color: var(--gold);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+  border-radius: 20px;
+  /* يتحول لشكل بيضاوي بسلاسة */
+}
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 8px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: var(--gold);
+  color: var(--black);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+}
+
+/* أنميشن لإخفاء وإظهار المنتجات */
+.product-item {
+  transition: all 0.4s ease;
+  display: inline-block;
+  /* أو يمكنك الاعتماد على Bootstrap classes */
+  margin-bottom: 30px;
+  /* يتحكم في المسافة بين الصفوف */
+  padding-bottom: 25px;
+  /* مسافة إضافية أسفل كل منتج */
+}
+
+.product-item.hide {
+  display: none;
+}
+
+/* ضمان ترتيب الصفوف */
+.row.g-4 {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* تنعيم حركة الظهور */
+.product-item.show {
+  animation: fadeIn 0.4s ease forwards;
+  display: block !important;
+  margin-bottom: 30px;
+  /* يتحكم في المسافة بين الصفوف */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* تنسيق رسالة لا توجد نتائج */
+#no-results {
+  width: 100%;
+  margin-top: 20px;
+}
+
+body,
+html {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* تنسيق الأيقونات عند التمرير */
+.card-overlay i {
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.card-overlay i:hover {
+  transform: scale(1.2);
+  color: var(--gold);
+}
+
+/* تنسيق رسالة التنبيه الصغيرة */
+.custom-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--gold);
+  color: var(--black);
+  padding: 12px 25px;
+  border-radius: 5px;
+  font-weight: bold;
+  display: none;
+  z-index: 2000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.5s ease-out;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 25px;
+  cursor: pointer;
+  color: var(--gold);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* النافذة الخلفية الشفافة */
+.product-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  /* اجعلها flex دائماً */
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+
+  /* الخصائص المسؤولة عن السلاسة */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease-in-out;
+}
+
+/* عندما تصبح النافذة نشطة */
+.product-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* صندوق المحتوى الداخلي */
+.product-modal-content {
+  background: #1a1a1a;
+  color: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 90%;
+  max-width: 500px;
+  border: 1px solid #ffc107;
+  text-align: center;
+
+  /* حركة الصعود والهبوط */
+  transform: translateY(-50px);
+  transition: all 0.4s ease-in-out;
+}
+
+/* عندما ينشط الصندوق يرتفع لمكانه الطبيعي */
+.product-modal-overlay.active .product-modal-content {
+  transform: translateY(0);
+}
+
+/* قائمة السلة الجانبية */
+.cart-sidebar {
+  position: fixed;
+  top: 0;
+  left: -320px;
+  /* مخفية خارج الشاشة تماماً جهة اليسار */
+  width: 300px;
+  height: 100%;
+  background: var(--black);
+  color: var(--white);
+  padding: 20px;
+  z-index: 5000;
+  border-right: 2px solid var(--gold);
+  box-shadow: 5px 0 15px rgba(0, 0, 0, 0.5);
+
+  /* سر السلاسة هنا */
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex !important;
+  flex-direction: column;
+}
+
+/* عندما تصبح السلة نشطة (مفتوحة) */
+.cart-sidebar.active {
+  left: 0;
+  /* تتحرك لتظهر داخل الشاشة */
+}
+
+/* لمسة إضافية: تعتيم الخلفية عند فتح السلة (اختياري) */
+.cart-overlay-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 3500;
+}
+
+.cart-footer {
+  margin-top: auto;
+  /* يدفع الفوتر للأسفل */
+  background: var(--grey);
+  padding-bottom: 20px;
+}
+
+/* لضمان ظهور القائمة بشكل مرتب */
+#cart-items-list {
+  scrollbar-width: thin;
+  /* لمتصفح فايرفوكس */
+  scrollbar-color: gold var(--black);
+}
+
+/* تخصيص السكرول بار لكروم */
+#cart-items-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+#cart-items-list::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 20px;
+}
+
+.product-image img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.brand-tag {
+  color: var(--gold);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.price-tag {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--white);
+  margin: 10px 0;
+}
+
+.buy-btn {
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.buy-btn:hover {
+  background: var(--white);
+}
+
+.logout {
+  color: #ff4d4d !important;
+  text-decoration: none;
+}
+
+.cart-icon-wrapper {
+  margin-right: 50px;
+}
+
+/* تنسيق شريط التواصل الثابت */
+.fixed-bottom-social {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(14, 14, 14, 0.85); /* شفافية تشبه النافبار */
+  backdrop-filter: blur(10px); /* تأثير الزجاج Glassmorphism */
+  border-top: 1px solid var(--gold);
+  z-index: 1000; /* ليكون فوق كل شيء */
+  transition: all 0.3s ease;
+}
+
+.social-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+
+.social-item i {
+  font-size: 1.5rem;
+  color: var(--white);
+  transition: 0.3s;
+  padding: 10px;
+}
+
+/* ألوان الأيقونات عند مرور الماوس */
+.social-item:hover .fa-whatsapp {
+  color: #25d366;
+  transform: scale(1.2);
+}
+.social-item:hover .fa-facebook-f {
+  color: #1877f2;
+  transform: scale(1.2);
+}
+.social-item:hover .fa-instagram {
+  color: #e4405f;
+  transform: scale(1.2);
+}
+.social-item:hover .fa-telegram-plane {
+  color: #24a1de;
+  transform: scale(1.2);
+}
+
+/* النص الذي يظهر عند مرور المؤشر (Tooltip) */
+.social-info {
+  position: absolute;
+  bottom: 100%; /* يظهر فوق الأيقونة */
+  background: var(--gold);
+  color: black;
+  padding: 5px 12px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.4s ease;
+  transform: translateY(10px);
+}
+
+.social-item:hover .social-info {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-5px);
+}
+
+/* إخفاء الشريط عند التمرير لأسفل تماماً (اختياري) حتى لا يغطي الفوتر */
+@media (max-width: 768px) {
+  .social-item i {
+    font-size: 1.2rem;
+  }
+  .social-info {
+    font-size: 0.7rem;
+  }
+}
+
+/* تنسيق مجموعة البحث والسلة */
+.search-cart-group {
+  max-width: 600px;
+}
+
+.search-input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid var(--gold) !important;
+  color: white !important;
+  border-radius: 25px !important;
+  padding-right: 15px;
+}
+
+/* إخفاء زر البحث النصي في الشاشات الصغيرة (أقل من 768px) */
+@media (max-width: 767px) {
+  .btn-goldHBO {
+    display: none !important;
+  }
+
+  .search-cart-group {
+    margin-right: 0 !important;
+    margin-left: 10px !important;
+  }
+
+  .cart-icon-wrapper {
+    margin-right: 10px !important;
+  }
+
+  /* تصغير حجم نصوص الهيرو لتناسب الجوال */
+  .display-4 {
+    font-size: 2rem !important;
+  }
+}
+
+/* تحسين السلة الجانبية لتغطي الشاشة في الجوال */
+@media (max-width: 480px) {
+  .cart-sidebar {
+    width: 100%;
+    left: -100%;
+  }
+  .cart-sidebar.active {
+    left: 0;
+  }
+}
+
+/* تنسيق أيقونة السلة لتبدو فخمة */
+.cart-icon-wrapper {
+  position: relative;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: transform 0.3s ease;
+}
+
+.cart-icon-wrapper:hover {
+  transform: scale(1.1);
+}
+
+.cart-icon-wrapper .badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  font-size: 0.7rem;
+  padding: 4px 6px;
+}

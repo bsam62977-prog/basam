@@ -1,0 +1,183 @@
+:root {
+  --gold: #d4af37;
+  --dark-gold: #996515;
+  --black: #0a0a0a;
+  --glass: rgba(255, 255, 255, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--black);
+  color: white;
+  font-family: "Amiri", serif;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* --- الخلفية المتحركة --- */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image:
+    radial-gradient(var(--dark-gold) 1px, transparent 1px),
+    radial-gradient(var(--gold) 1px, transparent 1px),
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url("4.png");
+  background-size:
+    80px 80px,
+    120px 120px,
+    cover,
+    cover;
+  background-position: center;
+  animation: backgroundMagic 85s linear infinite;
+}
+
+.particles-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* اختصار لـ top, left, width, height */
+  background: rgba(0, 0, 0, 0.7);
+}
+
+@keyframes backgroundMagic {
+  0% {
+    background-position:
+      0 0,
+      40px 60px,
+      center,
+      center;
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    background-position:
+      800px 1000px,
+      1000px 800px,
+      center,
+      center;
+    transform: scale(1);
+  }
+}
+
+/* --- الصندوق الزجاجي الفخم --- */
+.forgot-box {
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  padding: 40px 25px;
+  border-radius: 25px;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+  animation: luxuryFade 0.8s ease-out;
+}
+
+.logo {
+  font-family: "Cinzel", serif;
+  font-size: 1.5rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+h1 { font-weight: 300; font-size: 1.7rem; margin-bottom: 10px; }
+p { color: #bbb; font-size: 0.9rem; margin-bottom: 30px; line-height: 1.5; }
+
+/* --- مربعات إدخال الرمز --- */
+.code-inputs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  direction: ltr;
+}
+
+.code-inputs input {
+  width: 45px;
+  height: 60px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 10px;
+  color: white;
+  outline: none;
+  transition: 0.3s;
+}
+
+.code-inputs input:focus {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+  transform: translateY(-3px);
+}
+
+.code-inputs input.error {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 15px rgba(255, 77, 77, 0.3);
+}
+
+/* --- الأزرار والروابط --- */
+.main-btn {
+  width: 100%;
+  background: var(--gold);
+  color: black;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-family: "Amiri", serif;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.main-btn:hover {
+  background: white;
+  box-shadow: 0 0 25px var(--gold);
+  transform: translateY(-2px);
+}
+
+/* تأثير اللمعان */
+.main-btn::after {
+  content: "";
+  position: absolute;
+  top: -50%; left: -60%;
+  width: 20%; height: 200%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: rotate(30deg);
+  transition: 0.7s;
+}
+
+.main-btn:hover::after { left: 120%; }
+
+.resend-container { margin-top: 20px; font-size: 0.9rem; color: #888; }
+.resend-link { color: var(--gold); text-decoration: none; font-weight: bold; }
+.back-link { display: block; margin-top: 25px; color: #666; text-decoration: none; font-size: 0.8rem; transition: 0.3s; }
+.back-link:hover { color: var(--gold); }
+
+@keyframes luxuryFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

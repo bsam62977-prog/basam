@@ -1,0 +1,818 @@
+:root {
+  --gold: #d4af37;
+  --dark-gold: #996515;
+  --black: #0a0a0a;
+  --glass: rgba(255, 255, 255, 0.05);
+  /* أضفنا الخطوط هنا لكي نكتبها مرة واحدة فقط */
+  --font-main: "Cinzel", "Amiri", "Tajawal", serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--black);
+  color: white;
+  font-family: var(--font-main);
+  /* استخدمنا المتغير */
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* --- الخلفية المتحركة --- */
+.particles-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-image:
+    radial-gradient(var(--dark-gold) 1px, transparent 1px),
+    radial-gradient(var(--gold) 1px, transparent 1px),
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url("4.png");
+  background-size:
+    80px 80px,
+    120px 120px,
+    cover,
+    cover;
+  background-position: center;
+  animation: backgroundMagic 85s linear infinite;
+}
+
+.particles-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* اختصار لـ top, left, width, height */
+  background: rgba(0, 0, 0, 0.7);
+}
+
+@keyframes backgroundMagic {
+  0% {
+    background-position:
+      0 0,
+      40px 60px,
+      center,
+      center;
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    background-position:
+      800px 1000px,
+      1000px 800px,
+      center,
+      center;
+    transform: scale(1);
+  }
+}
+
+/* --- الصندوق الزجاجي الفخم --- */
+.login-box {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px) saturate(160%);
+  padding: 40px 30px;
+  border-radius: 25px;
+  border: 1px solid rgba(212, 175, 55, 0.15);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+  animation: luxuryFade 1s ease-out;
+  animation: luxuryFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(-30px);
+}
+
+/* --- دمج تنسيقات الأزرار (التالي، الدخول) --- */
+.login-btn,
+.next-btn {
+  width: 100%;
+  background: var(--gold);
+  color: black;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.4s;
+  font-size: 1.1rem;
+  position: relative;
+  overflow: hidden;
+  font-family: "Amiri", serif;
+}
+
+.login-btn:hover,
+.next-btn:hover {
+  background: white;
+  box-shadow: 0 0 20px var(--gold);
+  transform: translateY(-2px);
+}
+
+/* تأثير اللمعان (Shiny effect) - كتبناه مرة واحدة وسيعمل على كل الأزرار */
+.login-btn::after,
+.next-btn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: rotate(30deg);
+  transition: 0s;
+}
+
+.login-btn:hover::after,
+.next-btn:hover::after {
+  left: 120%;
+  transition: 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* --- دمج تنسيقات الروابط (إنشاء حساب / نسيت السر) --- */
+.signup-link a,
+.forgot-password a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.signup-link a:hover,
+.forgot-password a:hover {
+  color: white;
+  text-shadow: 0 0 10px var(--gold);
+}
+
+/* --- توحيد شكل جميع الحقول (Inputs, Select, OTP) --- */
+input,
+select,
+.otp-input {
+  width: 100%;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  /* الشفافية الموحدة */
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  /* الإطار الذهبي الخفيف */
+  border-radius: 8px;
+  color: white;
+  outline: none;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  /* ليرث الخط من الأب تلقائياً */
+}
+
+/* --- تأثير التركيز (Focus) الموحد --- */
+input:focus,
+select:focus,
+.otp-input:focus {
+  border-color: var(--gold);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+}
+
+/* --- تخصيص الـ OTP (تعديل الحجم فقط) --- */
+.otp-wrapper {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  direction: ltr;
+  margin-bottom: 20px;
+}
+
+.otp-input {
+  width: 45px;
+  height: 55px;
+  text-align: center;
+  font-size: 1.5rem;
+  border-radius: 10px;
+}
+
+/* --- تخصيص الـ Select (إضافة السهم الذهبي) --- */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: left 10px center;
+  background-size: 15px;
+  cursor: pointer;
+}
+
+/* إخفاء الأسهم الافتراضية في حقول الأرقام */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* --- توحيد النوافذ المنبثقة (الإنشاء، استعادة السر، التأكيد) --- */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.85);
+  /* backdrop-filter: blur(10px); */
+  align-items: center;
+  justify-content: center;
+  transition:
+    visibility 0.4s,
+    opacity 0.4s ease-in-out;
+  backdrop-filter: blur(0px);
+}
+
+.modal-content {
+  background: rgba(15, 15, 15, 0.98);
+  padding: 35px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  width: 90%;
+  max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+  animation: luxuryFade 0.6s ease-out;
+}
+
+/* تخصيص نافذة التأكيد (الخروج) - تعديل الألوان فقط */
+.confirm-box {
+  max-width: 350px !important;
+  border: 2px solid var(--dark-gold) !important;
+}
+
+@keyframes pulseCurrent {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* --- شريط التقدم (Progress Bar) في المنتصف --- */
+.progress-container {
+  position: relative;
+  margin-bottom: 50px;
+  /* زيادة المسافة قليلاً للجمالية */
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  top: 18px;
+  /* دفع الحاوية بالكامل لمستوى منتصف الدوائر */
+  z-index: 1;
+}
+
+.progress-bar {
+  position: absolute;
+  height: 100%;
+  background: var(--gold);
+  width: 0%;
+  right: 0;
+  transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-steps {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+  top: -18px;
+  /* رفع الدوائر لتعود لمكانها الأصلي والخط يمر بمنتصفها */
+  z-index: 2;
+  /* التأكد من أن الدوائر فوق الخط */
+}
+
+/* --- أرقام الخطوات (الدوائر) --- */
+.step-num {
+  width: 36px;
+  height: 36px;
+  background: #0a0a0a;
+  /* نفس لون خلفية الموقع لتبدو مفرغة من الخلف */
+  border: 2px solid #333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #666;
+  transition: 0.4s;
+}
+
+/* عندما تصبح الخطوة نشطة */
+.step-num.active,
+.step-num.current-step {
+  border-color: var(--gold);
+}
+
+/* بدلاً من 3 أنميشن، استخدم هذا فقط لكل النوافذ والخطوات */
+@keyframes luxuryFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   1. المتغيرات والعناصر العامة (General Styles)
+   ========================================================================== */
+.logo {
+  font-size: 1.8rem;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.gold-text {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   2. نظام التبويبات (Tabs System)
+   ========================================================================== */
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn {
+  background: none;
+  border: none;
+  color: #888;
+  padding: 10px 25px;
+  cursor: pointer;
+  font-family: "Amiri", serif;
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+
+.tab-btn.active {
+  color: var(--gold);
+  border-bottom: 2px solid var(--gold);
+}
+
+/* ==========================================================================
+   3. النماذج وحقول الإدخال (Forms & Inputs)
+   ========================================================================== */
+#login-title {
+  font-weight: 300;
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+}
+
+.input-group {
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+select option {
+  background: #1a1a1a;
+  color: white;
+}
+
+/* أزرار التنقل بين الخطوات */
+.form-step {
+  display: none;
+  animation: luxuryFade 0.4s ease;
+}
+
+.step-active {
+  display: block;
+}
+
+.step-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.back-btn {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 12px 25px;
+  border-radius: 8px;
+  cursor: pointer;
+  flex: 1;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: white;
+}
+
+/* ==========================================================================
+   5. الروابط والتذييل (Links & Footer)
+   ========================================================================== */
+.login-footer {
+  margin-top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.signup-link,
+.forgot-password {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #bbb;
+}
+
+.forgot-password a,
+.signup-link a {
+  text-decoration: none;
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.forgot-password a:hover,
+.signup-link a:hover {
+  color: white;
+  text-shadow: 0 0 10px var(--gold);
+}
+
+/* ==========================================================================
+   6. التنبيهات ونظام الـ OTP (Notifications & OTP)
+   ========================================================================== */
+#notification-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.luxury-toast {
+  background: rgba(15, 15, 15, 0.95);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 12px;
+  border: 1px solid var(--gold);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  font-family: "Amiri", serif;
+  min-width: 300px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+  animation:
+    slideDown 0.5s ease forwards,
+    fadeOut 0.5s ease 2.5s forwards;
+}
+
+.luxury-toast.error {
+  border-color: #8b0000;
+  box-shadow: 0 5px 20px rgba(139, 0, 0, 0.3);
+}
+
+.resend-container {
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+}
+
+#timer {
+  color: var(--gold);
+  font-weight: bold;
+}
+
+#resendBtn {
+  background: none;
+  border: none;
+  color: #555;
+  cursor: not-allowed;
+  text-decoration: underline;
+}
+
+#resendBtn.active {
+  color: var(--gold);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   7. حالات الخطأ والنجاح (States & Animations)
+   ========================================================================== */
+.input-success {
+  border-color: #2ecc71 !important;
+  box-shadow: 0 0 15px rgba(46, 204, 113, 0.4) !important;
+  background: rgba(46, 204, 113, 0.05) !important;
+}
+
+.input-error {
+  border-color: #ff4d4d !important;
+  box-shadow: 0 0 15px rgba(255, 77, 77, 0.3) !important;
+  animation: shake 0.4s ease-in-out !important;
+}
+
+.otp-input.input-error {
+  animation: shakeOTP 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both !important;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20%,
+  60% {
+    transform: translateX(-5px);
+  }
+
+  40%,
+  80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes shakeOTP {
+  10%,
+  90% {
+    transform: translate3d(-1px, 0, 0);
+  }
+
+  20%,
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+
+  30%,
+  50%,
+  70% {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  40%,
+  60% {
+    transform: translate3d(4px, 0, 0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+/* ==========================================================================
+   8. العناصر المنبثقة (Modals & Close)
+   ========================================================================== */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  font-size: 28px;
+  color: var(--gold);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  color: white;
+}
+
+#confirmExit:hover {
+  background: #ff0000 !important;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   9. التجاوب مع الشاشات (Responsive Design)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .particles-container {
+    background-position: center center;
+    background-size: cover;
+    animation: backgroundMagicMobile 20s linear infinite;
+  }
+
+  @keyframes backgroundMagicMobile {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  .main-container,
+  .login-box {
+    width: 85%;
+    padding: 30px 20px;
+    backdrop-filter: blur(15px);
+  }
+
+  .brand-name {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+  }
+
+  .login-footer {
+    gap: 15px;
+  }
+
+  input,
+  select,
+  .otp-input {
+    font-size: 16px !important;
+    /* لمنع الزووم التلقائي في آيفون */
+  }
+
+  .otp-wrapper {
+    gap: 5px;
+  }
+
+  .otp-input {
+    width: 40px;
+    height: 50px;
+  }
+}
+
+.modal[style*="display: flex"] {
+  opacity: 1;
+  backdrop-filter: blur(15px);
+}
+
+/* 3. حركة ظهور حقل الـ OTP الخاص بالإدارة */
+#admin-code {
+  display: none;
+  /* مخفي تماماً في البداية */
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.4s ease;
+}
+
+#admin-code.show {
+  display: block !important;
+  /* إجبار الظهور */
+  opacity: 1;
+  transform: translateY(0);
+  margin-bottom: 20px;
+}
+
+@keyframes slideInInput {
+  from {
+    transform: translateY(-10px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* 4. كلاسات الحالة (Success & Error) للـ Admin OTP */
+.admin-otp-input {
+  transition: all 0.3s ease !important;
+}
+
+.admin-otp-input.error {
+  border-color: #ff4d4d !important;
+  box-shadow: 0 0 15px rgba(255, 77, 77, 0.4) !important;
+  animation: shake 0.4s ease-in-out;
+}
+
+.admin-otp-input.success {
+  border-color: #2ecc71 !important;
+  box-shadow: 0 0 15px rgba(46, 204, 113, 0.4) !important;
+}
+
+#admin-input {
+  -webkit-text-security: disc;
+  /* لتحويل الأرقام إلى نقاط سوداء في متصفحات كروم وسفاري */
+}
+
+/* منع التحديد للعناصر التفاعلية والشعار */
+.logo,
+.login-btn,
+.next-btn,
+.back-btn,
+.tab-btn,
+.step-num {
+  -webkit-user-select: none;
+  /* لمتصفحات Safari و Chrome القديمة */
+  -ms-user-select: none;
+  /* لمتصفح Internet Explorer/Edge */
+  user-select: none;
+  /* المعيار القياسي */
+  cursor: pointer;
+  /* التأكد من بقاء شكل الماوس كيد */
+}
+
+.gender-selection {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.gender-box {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 15px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.gender-box .icon {
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+}
+
+.gender-box:hover {
+  background: rgba(212, 175, 55, 0.1);
+  transform: translateY(-3px);
+}
+
+/* الكلاس الذي سيضاف عند الاختيار */
+.gender-box.selected {
+  border-color: #2ecc71 !important;
+  /* لون أخضر */
+  background: rgba(46, 204, 113, 0.1) !important;
+  box-shadow: 0 0 15px rgba(46, 204, 113, 0.3);
+}
+
+.gender-box.selected span {
+  color: #2ecc71;
+  font-weight: bold;
+}
+
+/* لضمان ظهور نافذة التنبيه فوق كل شيء وبشكل متوسط */
+#confirmExitModal {
+  display: none;
+  /* يبقى مخفي حتى يتم استدعاؤه */
+  align-items: center;
+  justify-content: center;
+}
+
+/* شكل الأيقونة الدوارة */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ffffff;
+  border-bottom-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 8px;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}

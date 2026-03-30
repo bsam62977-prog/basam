@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تسجيل الدخول | LUXURY WATCHES</title>
+
+    <link rel="stylesheet" href="2.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Amiri:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div id="notification-container"></div>
+    <div class="particles-container"></div>
+
+    <div class="login-container">
+      <div class="login-box">
+        <div class="logo">LUXURY WATCHES</div>
+
+        <div class="tabs">
+          <button
+            id="customerTab"
+            class="tab-btn active"
+            onclick="switchTab('customer')"
+          >
+            عميل
+          </button>
+          <button id="adminTab" class="tab-btn" onclick="switchTab('admin')">
+            مسؤول
+          </button>
+        </div>
+
+        <h2 id="login-title">مرحباً بك مجدداً</h2>
+
+        <form id="login-form">
+          <div class="input-group">
+            <label>البريد الإلكتروني</label>
+            <input
+              type="email"
+              id="email"
+              autocomplete="username"
+              placeholder="example@time.com"
+              required
+            />
+          </div>
+          <div class="input-group">
+            <label>كلمة المرور</label>
+            <input
+              type="password"
+              id="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <div id="admin-code" class="input-group">
+            <label>رمز التحقق الإداري (OTP)</label>
+            <input
+              type="text"
+              id="admin-input"
+              placeholder="••••"
+              maxlength="4"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              autocomplete="one-time-code"
+            />
+          </div>
+          <button type="submit" class="login-btn">تسجيل الدخول</button>
+        </form>
+
+        <div class="login-footer">
+          <p class="signup-link">
+            ليس لديك حساب؟
+            <a href="javascript:void(0)" id="openSignup">إنشاء حساب </a>
+          </p>
+          <p class="forgot-password">
+            <a href="2_1.html" id="openForgot">نسيت كلمة السر؟</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" id="closeModal">&times;</span>
+        <h2 class="gold-text">الانضمام للنخبة</h2>
+
+        <div class="progress-container">
+          <div class="progress-bar" id="progressBar"></div>
+          <div class="progress-steps">
+            <span class="step-num active">1</span>
+            <span class="step-num">2</span>
+            <span class="step-num">3</span>
+            <span class="step-num">4</span>
+            <span class="step-num">5</span>
+          </div>
+        </div>
+
+        <form id="signup-form">
+          <div class="form-step step-active" id="step-1">
+            <div class="input-group">
+              <label>الاسم الأول</label>
+              <input
+                type="text"
+                id="first-name"
+                autocomplete="given-name"
+                placeholder="الاسم الاول"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label>اللقب</label>
+              <input
+                type="text"
+                id="last-name"
+                autocomplete="family-name"
+                placeholder="اللقب"
+                required
+              />
+            </div>
+            <button type="button" class="login-btn next-btn">التالي</button>
+          </div>
+
+          <div class="form-step" id="step-2">
+            <div class="input-group">
+              <label>العمر</label>
+              <input
+                type="text"
+                id="user-age"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="2"
+              />
+            </div>
+
+            <div class="input-group">
+              <label>الجنس</label>
+              <div class="gender-selection">
+                <div
+                  class="gender-box"
+                  data-value="male"
+                  onclick="selectGender('male')"
+                >
+                  <span class="icon">♂</span>
+                  <span>ذكر</span>
+                </div>
+                <div
+                  class="gender-box"
+                  data-value="female"
+                  onclick="selectGender('female')"
+                >
+                  <span class="icon">♀</span>
+                  <span>أنثى</span>
+                </div>
+              </div>
+              <input type="hidden" id="user-gender" name="gender" value="" />
+            </div>
+
+            <div class="step-buttons">
+              <button type="button" class="back-btn">رجوع</button>
+              <button type="button" class="login-btn next-btn">التالي</button>
+            </div>
+          </div>
+
+          <div class="form-step" id="step-3">
+            <div class="input-group">
+              <label>كلمة السر</label>
+              <input
+                type="password"
+                id="signup-pass"
+                autocomplete="new-password"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label>تأكيد كلمة السر</label>
+              <input
+                type="password"
+                id="confirm-pass"
+                autocomplete="new-password"
+                placeholder="••••••••"
+                required
+              />
+            </div>
+            <div class="step-buttons">
+              <button type="button" class="back-btn">رجوع</button>
+              <button type="button" class="login-btn next-btn">التالي</button>
+            </div>
+          </div>
+
+          <div class="form-step" id="step-4">
+            <div class="input-group">
+              <label>رقم الهاتف</label>
+              <input
+                type="tel"
+                id="user-phone"
+                autocomplete="tel"
+                placeholder="05xxxxxxxx"
+                maxlength="10"
+              />
+            </div>
+            <div class="step-buttons">
+              <button type="button" class="back-btn">رجوع</button>
+              <button type="button" class="login-btn next-btn">
+                إرسال الكود
+              </button>
+            </div>
+          </div>
+
+          <div class="form-step" id="step-5">
+            <p class="gold-text">تأكيد الهوية</p>
+            <p style="font-size: 0.8rem; color: #888; margin-bottom: 20px">
+              أدخل الرمز المرسل إلى هاتفك
+            </p>
+
+            <div class="otp-wrapper">
+              <input
+                type="text"
+                class="otp-input"
+                maxlength="1"
+                inputmode="numeric"
+              />
+              <input
+                type="text"
+                class="otp-input"
+                maxlength="1"
+                inputmode="numeric"
+              />
+              <input
+                type="text"
+                class="otp-input"
+                maxlength="1"
+                inputmode="numeric"
+              />
+              <input
+                type="text"
+                class="otp-input"
+                maxlength="1"
+                inputmode="numeric"
+              />
+              <input
+                type="text"
+                class="otp-input"
+                maxlength="1"
+                inputmode="numeric"
+              />
+            </div>
+
+            <div class="resend-container">
+              <span id="timer">00:59</span>
+              <button type="button" id="resendBtn" disabled>
+                إعادة إرسال الرمز
+              </button>
+            </div>
+
+            <div class="step-buttons">
+              <button type="button" class="back-btn">رجوع</button>
+              <button type="submit" class="login-btn">إتمام التسجيل</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+    <div id="confirmExitModal" class="modal" style="z-index: 3000">
+      <div class="modal-content confirm-box">
+        <h3 class="gold-text">تنبيه المغادرة</h3>
+        <p>
+          هل أنت متأكد من إغلاق نافذة التسجيل؟<br />
+          <span style="color: #888; font-size: 0.8rem"
+            >سيتم فقدان جميع البيانات التي أدخلتها.</span
+          >
+        </p>
+
+        <div class="step-buttons">
+          <button type="button" id="cancelExit" class="back-btn">إلغاء</button>
+          <button
+            type="button"
+            id="confirmExit"
+            class="login-btn"
+            style="background: #8b0000; color: white"
+          >
+            أغلق
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="2.js"></script>
+  </body>
+</html>

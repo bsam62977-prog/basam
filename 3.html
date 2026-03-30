@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة الإدارة | LUXURY WATCHES</title>
+    <link rel="stylesheet" href="3.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="admin-container">
+      <aside class="sidebar">
+        <div class="logo">
+          <h2>ADMIN <span>LUXURY </span></h2>
+        </div>
+        <nav class="menu">
+          <a href="#" onclick="showSection('stats')" class="menu-item active"
+            ><i class="fas fa-chart-line"></i> الإحصائيات</a
+          >
+          <a href="#" onclick="showSection('add-product')" class="menu-item"
+            ><i class="fas fa-plus-circle"></i> إضافة منتج</a
+          >
+          <a href="#" onclick="showSection('manage-watches')" class="menu-item"
+            ><i class="fas fa-boxes"></i> إدارة الساعات</a
+          >
+          <a href="#" onclick="showSection('orders')" class="menu-item"
+            ><i class="fas fa-shopping-cart"></i> الطلبات</a
+          >
+          <a href="2.html" class="logout"
+            ><i class="fas fa-sign-out-alt"></i> خروج</a
+          >
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <div id="stats" class="admin-section">
+          <header>
+            <h1>مرحباً بك، مدير النظام</h1>
+            <div class="date" id="currentDate"></div>
+          </header>
+
+          <section class="stats-grid">
+            <div
+              class="stat-card"
+              onclick="showSection('manage-watches')"
+              style="cursor: pointer"
+            >
+              <i class="fas fa-clock"></i>
+              <div class="info">
+                <h3>المنتجات المتوفرة</h3>
+                <p id="totalProducts">0</p>
+              </div>
+            </div>
+            <div
+              class="stat-card gold"
+              onclick="showSection('add-product')"
+              style="cursor: pointer"
+            >
+              <i class="fas fa-plus-square"></i>
+              <div class="info">
+                <h3>إضافة ساعة جديدة</h3>
+                <p>+</p>
+              </div>
+            </div>
+            <div class="stat-card gold">
+              <i class="fas fa-dollar-sign"></i>
+              <div class="info">
+                <h3>المبيعات</h3>
+                <p id="totalSales">$0</p>
+              </div>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-users"></i>
+              <div class="info">
+                <h3>العملاء</h3>
+                <p id="totalUsers">0</p>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section class="management-section">
+          <div id="add-product" class="admin-section" style="display: none">
+            <div class="form-container">
+              <header>
+                <h1>إضافة منتج جديد</h1>
+              </header>
+
+              <h3><i class="fas fa-plus-circle"></i> إضافة ساعة جديدة</h3>
+              <div class="form-container">
+                <form id="addWatchForm">
+                  <div class="input-group">
+                    <input
+                      type="text"
+                      id="newName"
+                      placeholder="اسم الساعة"
+                      required
+                    />
+                    <input
+                      type="text"
+                      id="newBrand"
+                      placeholder="الماركة"
+                      required
+                    />
+                  </div>
+
+                  <div class="input-group">
+                    <input
+                      type="number"
+                      id="newPrice"
+                      placeholder="السعر ($)"
+                      required
+                    />
+
+                    <input
+                      type="file"
+                      id="watchImage"
+                      accept="image/*"
+                      required
+                    />
+
+                    <label for="watchImage" class="file-label"
+                      ><i class="fas fa-image"></i> اختر صورة الساعة</label
+                    >
+                  </div>
+                  <button type="submit" class="btn-gold">إضافة للمتجر</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div id="manage-watches" class="admin-section" style="display: none">
+            <header><h1>إدارة المخزون</h1></header>
+            <div class="table-container full-width">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الصورة</th>
+                    <th>الاسم</th>
+                    <th>الماركة</th>
+                    <th>السعر</th>
+                    <th>الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="orders" class="admin-section" style="display: none">
+            <header>
+              <h1>قائمة طلبات الشراء</h1>
+            </header>
+            <div class="table-container">
+              <p style="text-align: center; padding: 20px">
+                لا توجد طلبات جديدة حالياً.
+              </p>
+            </div>
+          </div>
+          <div
+            id="edit-product-page"
+            class="admin-section"
+            style="display: none"
+          >
+            <header>
+              <h1><i class="fas fa-edit"></i> تعديل تفاصيل المنتج</h1>
+              <button
+                onclick="showSection('manage-watches')"
+                class="btn-gold"
+                style="width: auto; padding: 5px 15px"
+              >
+                عودة للمخزون
+              </button>
+            </header>
+
+            <div class="form-container">
+              <form id="editWatchForm">
+                <input type="hidden" id="edit-index" />
+                <div class="input-group">
+                  <label>اسم الساعة:</label>
+                  <input type="text" id="edit-name" />
+                </div>
+                <div class="input-group">
+                  <label>الماركة:</label>
+                  <input type="text" id="edit-brand" />
+                </div>
+                <div class="input-group">
+                  <label>السعر الجديد ($):</label>
+                  <input type="number" id="edit-price" />
+                </div>
+                <div class="input-group">
+                  <label>رابط الصورة (أو مسارها):</label>
+                  <input type="text" id="edit-image" />
+                </div>
+                <button type="submit" class="btn-gold">
+                  حفظ التعديلات النهائية
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="notification-container" class="notification-container"></div>
+    <div id="custom-confirm" class="confirm-modal" style="display: none">
+      <div class="confirm-content">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h3>هل أنت متأكد؟</h3>
+        <p>سيتم حذف هذه الساعة نهائياً من المخزون.</p>
+        <div class="confirm-btns">
+          <button id="confirm-yes" class="btn-delete">حذف الآن</button>
+          <button id="confirm-no" class="btn-edit">إلغاء</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="3.js"></script>
+  </body>
+</html>
